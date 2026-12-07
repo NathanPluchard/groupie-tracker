@@ -21,6 +21,10 @@ type ArtistPage struct {
 	Relation models.Relation
 }
 
+func afficherErreur(w http.ResponseWriter, code int, message string) {
+	http.Error(w, message, code)
+}
+
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
@@ -37,7 +41,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("templates/home.html")
 	if err != nil {
 		fmt.Println("Erreur de chargement du template home :", err)
-		http.Error(w, "Erreur interne", http.StatusInternalServerError)
+		afficherErreur(w, http.StatusInternalServerError, "Template illisible")
 		return
 	}
 
@@ -50,7 +54,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func artistHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.URL.Query().Get("id"))
 	if err != nil {
-		http.Error(w, "Identifiant invalide", http.StatusBadRequest)
+		afficherErreur(w, http.StatusBadRequest, "Identifiant invalide")
 		return
 	}
 
@@ -73,7 +77,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 			tmpl, err = tmpl.ParseFiles("templates/artist.html")
 			if err != nil {
 				fmt.Println("Erreur de chargement du template artist :", err)
-				http.Error(w, "Erreur interne", http.StatusInternalServerError)
+				afficherErreur(w, http.StatusInternalServerError, "Template illisible")
 				return
 			}
 
@@ -85,7 +89,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	http.Error(w, "Artiste introuvable", http.StatusNotFound)
+	afficherErreur(w, http.StatusNotFound, "Artiste introuvable")
 }
 
 func main() {

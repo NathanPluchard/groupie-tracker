@@ -571,3 +571,22 @@ main {
     gap: 32px;
     align-items: center;
 }
+
+.detail-section {
+    margin-top: 40px;
+}
+
+.members-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.back-link {
+    color: #fb0101;   
+}
+
+.concerts-list {
+    list-style: none;
+}

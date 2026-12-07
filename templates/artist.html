@@ -18,24 +18,28 @@
             <p>Premier album : {{.Artist.PremierAlbum}}</p>
         </div>
         </section>
-
+    
+    <section class="detail-section">
     <h2>Membres</h2>
-    <ul>
+    <ul class="members-list">
         {{range .Artist.Membres}}
             <li>{{.}}</li>
         {{end}}
     </ul>
+    </section>
 
+    <section class="detail-section">
     <h2>Concerts</h2>
-    <ul>
+    <ul class="concerts-list">
         {{range $lieu, $dates := .Relation.DatesLocations}}
             <li>{{formatLieu $lieu}} :
                 {{range $dates}}{{.}} {{end}}
             </li>
         {{end}}
     </ul>
+    </section>
 
-    <a href="/">Retour à la liste</a>
+    <a href="/" class="back-link">Retour à la liste</a>
     </main>
     <footer class="site-footer">
         <a href="/" class="logo">GROUPIE<span>TRACKER.</span></a>

@@ -590,3 +590,247 @@ main {
 .concerts-list {
     list-style: none;
 }
+
+
+/* ===== AMELIORATION HEADER ET RECHERCHE ===== */
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 5%;
+}
+
+.header-content nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-content nav a {
+    color: #d6d2e2;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.header-content nav a:hover {
+    color: #a77aff;
+}
+
+.search-container {
+    max-width: 900px;
+    margin: 45px auto 25px;
+    padding: 0 25px;
+}
+
+.search-container form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px;
+    border: 1px solid #393047;
+    border-radius: 12px;
+    background: #1b1925;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #a77aff;
+}
+
+.search-container button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #a77aff;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-container button:hover {
+    background: #8e5ee8;
+}
+
+.result-count {
+    color: #aaa4ba;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .search-container form {
+        flex-direction: column;
+    }
+}
+
+
+
+/* Correction de l'alignement de la navigation */
+
+.site-header {
+    width: 100%;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 18px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-content .logo {
+    flex-shrink: 0;
+    margin-right: auto;
+}
+
+.header-content nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-left: auto;
+}
+
+.header-content nav a {
+    text-decoration: none;
+    color: #d6d2e2;
+}
+
+
+
+/* ===== CARTES ARTISTES ===== */
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.artist-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #30303e;
+    border-radius: 16px;
+    background: #191923;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.artist-card:hover {
+    transform: translateY(-6px);
+    border-color: #a77aff;
+    box-shadow: 0 12px 30px #00000040;
+}
+
+.artist-image {
+    height: 210px;
+    overflow: hidden;
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.artist-info h3 {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.artist-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.artist-album {
+    margin-top: 15px;
+}
+
+/* Adaptation aux écrans */
+@media (max-width: 1000px) {
+    .artists-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .artists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .artists-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.artists-section {
+    width: 100%;
+}
+
+.artists-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px;
+    width: 100%;
+}
+
+@media (max-width: 1000px) {
+    .artists-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .artists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 450px) {
+    .artists-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (min-width: 1001px) {
+    main {
+        max-width: 1600px;
+        width: 100%;
+    }
+
+    .artists-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}

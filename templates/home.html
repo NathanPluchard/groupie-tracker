@@ -10,50 +10,122 @@
 </head>
 
 <body>
+
+<header class="site-header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            GROUPIE<span>TRACKER.</span>
+        </a>
+
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="#artists">Artistes</a>
+        </nav>
+    </div>
+</header>
+
+
+<section class="hero">
+    <div>
+        <p>EXPLORE THE MUSIC UNIVERSE</p>
+
+        <h1>
+            Découvrez les artistes qui font vibrer le monde.
+        </h1>
+
+        <p>
+            Explorez les groupes, leurs membres et leurs univers musicaux.
+        </p>
+    </div>
+</section>
+
+   <div class="search-container">
     <form action="/" method="GET">
-        <input type="text" name="q" placeholder="Rechercher un artiste">
+        <input
+            type="text"
+            id="searchInput"
+            name="q"
+            placeholder="Rechercher un artiste..."
+        >
         <button type="submit">Rechercher</button>
     </form>
-    <main>
-        <section class="artists-section">
-        <div class="artists-grid">
 
-    {{range .}}
-    <article class="artist-card" data-search="{{.Nom}} {{range .Membres}}{{.}} {{end}}">
+    <p id="resultCount" class="result-count"></p>
+</div>
 
-        <div class="artist-image">
-            {{if .Image}}
-            <img src="{{.Image}}" alt="Photo de {{.Nom}}" loading="lazy">
+<div class="filters-container">
+    <label for="memberFilter">Nombre de membres :</label>
+
+    <select id="memberFilter">
+        <option value="all">Tous les groupes</option>
+        <option value="1-3">1 à 3 membres</option>
+        <option value="4-6">4 à 6 membres</option>
+        <option value="7-10">7 à 10 membres</option>
+        <option value="11+">Plus de 10 membres</option>
+    </select>
+</div>
+
+
+<div class="filters-container">
+    <label for="creationFilter">Année de création :</label>
+
+    <select id="creationFilter">
+        <option value="all">Toutes les années</option>
+        <option value="1960-1979">1960 à 1979</option>
+        <option value="1980-1999">1980 à 1999</option>
+        <option value="2000-2010">2000 à 2010</option>
+        <option value="2011+">Après 2010</option>
+    </select>
+</div>
+
+<main>
+    <section class="artists-section" id="artists">
+
+        <div class="artists-grid" id="artists-container">
+
+            {{range .}}
+<article
+    class="artist-card"
+    data-search="{{.Nom}} {{range .Membres}}{{.}} {{end}}"
+    data-members="{{len .Membres}}"
+    data-creation="{{.CreationDate}}"
+>
+                <div class="artist-image">
+                    {{if .Image}}
+                    <img src="{{.Image}}" alt="Photo de {{.Nom}}" loading="lazy">
+                    {{else}}
+                    <div class="image-placeholder">♫</div>
+                    {{end}}
+
+                    <span class="artist-number">#{{.Id}}</span>
+                </div>
+
+                <div class="artist-info">
+                    <span class="artist-category">ARTISTE / GROUPE</span>
+
+                    <h3>{{.Nom}}</h3>
+
+                    <div class="artist-details">
+                        <span>Depuis {{.CreationDate}}</span>
+                        <span>{{len .Membres}} membres</span>
+                    </div>
+
+                    <div class="artist-album">
+                        Premier album : {{.PremierAlbum}}
+                    </div>
+
+                    <a href="/artist?id={{.Id}}">Voir le détails</a>
+                </div>
+
+            </article>
             {{else}}
-            <div class="image-placeholder">♫</div>
+            <p>Aucun artiste ne correspond à votre recherche</p>
             {{end}}
 
-            <span class="artist-number">#{{.Id}}</span>
         </div>
-
-        <div class="artist-info">
-            <span class="artist-category">ARTISTE / GROUPE</span>
-
-            <h3>{{.Nom}}</h3>
-
-            <div class="artist-details">
-                <span>Depuis {{.CreationDate}}</span>
-                <span>{{len .Membres}} membres</span>
-            </div>
-
-            <div class="artist-album">
-                Premier album : {{.PremierAlbum}}
-            </div>
-            <a href="/artist?id={{.Id}}">Voir le détails</a>
-        </div>
-
-    </article>
-    {{else}}
-    <p>Aucun artiste ne correspond à votre recherche</p>
-    {{end}}
-    </div>
     </section>
 </main>
+
 
 
     <footer class="site-footer">

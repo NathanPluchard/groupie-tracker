@@ -32,10 +32,14 @@
     <h2>Concerts</h2>
     <ul class="concerts-list">
         {{range $lieu, $dates := .Relation.DatesLocations}}
-            <li>
-                <span class="concert-place">{{formatLieu $lieu}}</span>
-                <span class="concert-date"><div class="concert-dates">{{range $dates}}{{.}} {{end}}</div></span>
-            </li>
+<li>
+    <span class="concert-place">{{formatLieu $lieu}}</span>
+    <span class="concert-date">
+        <div class="concert-dates">
+            {{range $dates}}{{.}} {{end}}
+        </div>
+    </span>
+</li>
         {{end}}
     </ul>
     </section>

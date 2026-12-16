@@ -867,10 +867,6 @@ main {
     }
 }
 
-    transform: translateY(-7px);
-    border-color: #9161dc;
-}
-
 .artist-image {
     height: 235px;
     position: relative;

@@ -25,35 +25,34 @@ func afficherErreur(w http.ResponseWriter, code int, message string) {
 	http.Error(w, message, code)
 }
 
-
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-    if r.URL.Path != "/" {
-        http.NotFound(w, r)
-        return
-    }
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
 
-    recherche := r.URL.Query().Get("q")
-    var resultats []models.Artist
+	recherche := r.URL.Query().Get("q")
+	var resultats []models.Artist
 
-    for _, a := range artists {
-        if strings.Contains(strings.ToLower(a.Nom), strings.ToLower(recherche)) {
-            resultats = append(resultats, a)
-        }
-    }
+	for _, a := range artists {
+		if strings.Contains(strings.ToLower(a.Nom), strings.ToLower(recherche)) {
+			resultats = append(resultats, a)
+		}
+	}
 
-    tmpl, err := template.ParseFiles("templates/home.html")
-    if err != nil {
-        fmt.Println("Erreur de chargement du template home :", err)
-        afficherErreur(w, http.StatusInternalServerError, "Template illisible")
-        return
-    }
+	tmpl, err := template.ParseFiles("templates/home.html")
+	if err != nil {
+		fmt.Println("Erreur de chargement du template home :", err)
+		afficherErreur(w, http.StatusInternalServerError, "Template illisible")
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-    err = tmpl.Execute(w, resultats)
-    if err != nil {
-        fmt.Println("Erreur d'exécution du template home :", err)
-    }
+	err = tmpl.Execute(w, resultats)
+	if err != nil {
+		fmt.Println("Erreur d'exécution du template home :", err)
+	}
 }
-
 
 func artistHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.URL.Query().Get("id"))

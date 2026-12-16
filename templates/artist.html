@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Artist.Nom}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo">GROUPIE<span>TRACKER.</span></a>
+    </header>
+    <main>
+        <section class="detail-hero">
+        <div class="detail-image"><img src="{{.Artist.Image}}" alt="Photo de {{.Artist.Nom}}"></div>
+        <div class="detail-info">
+            <h1>{{.Artist.Nom}}</h1>
+            <p>Début d'activité : {{.Artist.CreationDate}}</p>
+            <p>Premier album : {{.Artist.PremierAlbum}}</p>
+        </div>
+        </section>
+    
+    <section class="detail-section">
+    <h2>Membres</h2>
+    <ul class="members-list">
+        {{range .Artist.Membres}}
+            <li>{{.}}</li>
+        {{end}}
+    </ul>
+    </section>
+
+    <section class="detail-section">
+    <h2>Concerts</h2>
+    <ul class="concerts-list">
+        {{range $lieu, $dates := .Relation.DatesLocations}}
+            <li>
+                <span class="concert-place">{{formatLieu $lieu}}</span>
+                <span class="concert-date"><div class="concert-dates">{{range $dates}}{{.}} {{end}}</div></span>
+            </li>
+        {{end}}
+    </ul>
+    </section>
+
+    <a href="/" class="back-link">Retour à la liste</a>
+    </main>
+    <footer class="site-footer">
+        <a href="/" class="logo">GROUPIE<span>TRACKER.</span></a>
+        <p>Une exploration de l'univers musical.</p>
+        <p class="copyright">© 2026 — Projet étudiant</p>
+    </footer>
+</body>
+</html>

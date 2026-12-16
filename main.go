@@ -8,7 +8,6 @@ import (
 	"html/template"
 	"net/http"
 	"strconv"
-	"strings"
 )
 
 var artists []models.Artist
@@ -31,13 +30,6 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	recherche := r.URL.Query().Get("q")
-	var resultats []models.Artist
-	for _, a := range artists {
-		if strings.Contains(strings.ToLower(a.Nom), strings.ToLower(recherche)) {
-			resultats = append(resultats, a)
-		}
-	}
 	tmpl, err := template.ParseFiles("templates/home.html")
 	if err != nil {
 		fmt.Println("Erreur de chargement du template home :", err)
@@ -45,7 +37,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = tmpl.Execute(w, resultats)
+	err = tmpl.Execute(w, artists)
 	if err != nil {
 		fmt.Println("Erreur d'exécution du template home :", err)
 	}
